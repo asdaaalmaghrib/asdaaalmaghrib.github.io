@@ -206,3 +206,7 @@ bdi, .num, [dir="ltr"]{unicode-bidi:isolate}
   .nav .wrap{gap:0 10px;padding:0 10px}
   .nav a{font-size:13.5px}
 }
+@media (max-width:700px){
+  .nav .wrap{gap:0 8px;padding:0 8px}
+  .nav a{font-size:12.5px}
+}
