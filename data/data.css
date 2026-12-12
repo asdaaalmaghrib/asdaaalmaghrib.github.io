@@ -41,3 +41,14 @@
 .nature-official { background:#EAF0F5; color:#14283C; border:1px solid #C9D6E2; }
 .nature-forecast { background:#F3E7E9; color:#9D2638; border:1px solid #E4C9CE; }
 @media (max-width:520px) { .d-method-table { font-size:12px; } .d-method-table th, .d-method-table td { padding:5px 3px; } }
+
+/* جدول المنهجية على الهاتف: صفوف مكدسة بعناوين حقول */
+@media (max-width:700px) {
+  .d-method-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .d-method-table, .d-method-table tbody, .d-method-table tr, .d-method-table td { display:block; width:100%; }
+  .d-method-table tr { border:1px solid #e2ddd0; border-radius:6px; margin:0 0 12px; padding:6px 10px; background:#fff; }
+  .d-method-table td { border:0; padding:6px 0; text-align:right; }
+  .d-method-table td + td { border-top:1px solid #f0ece2; }
+  .d-method-table td::before { content:attr(data-label); display:block; font-size:12px; font-weight:700; color:#9D2638; margin-bottom:2px; }
+  .d-method-table td:nth-child(1) { font-size:15px; }
+}
