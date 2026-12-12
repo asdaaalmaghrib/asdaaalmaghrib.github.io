@@ -454,3 +454,9 @@ bdi, .num, [dir="ltr"] { unicode-bidi: isolate; }
   .article-figure svg { min-width: 660px; }
   .article-figure figcaption { min-width: 0; }
 }
+/* mobile: lighter nav, header not sticky while reading */
+@media (max-width: 700px) {
+  .site-header { position: static; }
+  .site-nav { gap: 0 8px; padding: 0 8px; }
+  .site-nav a { font-size: 12.5px; padding: 5px 1px; }
+}
