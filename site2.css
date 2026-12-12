@@ -404,3 +404,39 @@ body { background: #fff; }
   .article-para, .article-lead { font-size: 16px; }
   .site-card h3 { font-size: 15.5px; }
 }
+
+/* ===== refinement pass: hierarchy, rhythm, bidi, nav affordance ===== */
+bdi, .num, [dir="ltr"] { unicode-bidi: isolate; }
+.article-para, .article-lead, .article-figure figcaption, .article-byline, .card-meta,
+.sources-list li, .article-summary li, .article-toc li, .method-items, .site-footer p,
+.footer-rights, .site-hero p { unicode-bidi: plaintext; }
+
+/* one header system: same metrics as the homepage masthead */
+.site-masthead { padding: 10px 14px 9px; border-bottom: 1px solid #e8e0cd; }
+.site-logo { font-size: 25px; gap: 8px; }
+.logo-mark { width: 28px; height: 28px; }
+.site-nav { gap: 0 22px; min-height: 46px; padding: 0 14px;
+  mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  overscroll-behavior-x: contain; scroll-behavior: smooth; }
+.site-nav a { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; }
+
+/* article hierarchy: label, headline, deck, meta, body */
+.article-body { padding-top: 20px; }
+.article-kicker { font-size: 12.5px; margin: 0 0 10px; letter-spacing: 0; }
+.article-kicker a { color: #9D2638; text-decoration: none; font-weight: 700; }
+.article-title { font-size: clamp(23px, 4.2vw, 30px); line-height: 1.42; margin: 0 0 12px; text-wrap: balance; overflow-wrap: break-word; }
+.article-byline { font-size: 12.5px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid #e8e0cd; }
+.article-lead { font-size: 17.5px; line-height: 1.85; margin: 0 0 18px; }
+.article-para { font-size: 17px; line-height: 1.95; margin: 0 0 15px; }
+.article-h2 { font-size: 21px; line-height: 1.4; margin: 30px 0 12px; }
+.article-figure { margin: 0 0 20px; }
+.article-figure figcaption { font-size: 12.5px; line-height: 1.75; padding: 10px 2px 0; color: #566052; background: none; }
+.article-sources { margin-top: 26px; padding-top: 14px; border-top: 1px solid #e8e0cd; font-size: 13px; }
+@media (max-width: 600px) {
+  .article-title { font-size: 22px; line-height: 1.45; }
+  .article-lead { font-size: 16.5px; }
+  .article-para { font-size: 16.5px; line-height: 1.9; }
+  .article-kicker { font-size: 12px; }
+  .site-nav a { font-size: 14.5px; }
+}
