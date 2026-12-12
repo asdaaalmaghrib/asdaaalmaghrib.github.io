@@ -160,3 +160,23 @@ h1,h2,h3,h4,p{margin:0}
   .arch-cols{columns:2}
   .grid{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ===== pass 3: mobile (<=600px) ===== */
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .masthead{padding:16px 0 12px}
+  .brand{font-size:30px}
+  .tagline{font-size:11.5px;line-height:1.7}
+  .nav .wrap{gap:15px;min-height:44px;padding:0 14px}
+  .nav a{font-size:14px}
+  .featured{gap:18px}
+  .featured h1{font-size:22px;line-height:1.5}
+  .featured p{font-size:15px;line-height:1.75}
+  .grid{gap:22px}
+  .sec-head h2{font-size:19px}
+  .opinion h3{font-size:19px}
+  .site-footer .cols{grid-template-columns:1fr;gap:20px}
+  .site-footer .brandf{font-size:19px}
+  .site-footer .rights{flex-direction:column;gap:6px;font-size:11.5px;line-height:1.7}
+  .featured h1,.grid h3,.sec-head h2,.opinion h3{overflow-wrap:anywhere}
+}
