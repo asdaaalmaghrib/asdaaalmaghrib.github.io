@@ -92,14 +92,22 @@
           x: {
             reverse: true,
             grid: { display: false },
-            ticks: { color: '#5C6672', font: { family: "'IBM Plex Sans Arabic', sans-serif", size: 12 } }
+            border: { color: '#8A93A0' },
+            ticks: {
+              color: '#14283C',
+              padding: 6,
+              font: { family: "'IBM Plex Sans Arabic', sans-serif", size: 14, weight: '600' }
+            }
           },
           y: {
             beginAtZero: true,
-            grid: { color: 'rgba(20,40,60,.12)' },
+            grid: { color: 'rgba(20,40,60,.14)' },
+            border: { color: '#8A93A0' },
             ticks: {
-              color: '#5C6672',
-              font: { family: "'IBM Plex Sans Arabic', sans-serif", size: 12 },
+              color: '#14283C',
+              padding: 6,
+              maxTicksLimit: 6,
+              font: { family: "'IBM Plex Sans Arabic', sans-serif", size: 14, weight: '600' },
               callback: function (v) { return fmt(v, 0); }
             }
           }
