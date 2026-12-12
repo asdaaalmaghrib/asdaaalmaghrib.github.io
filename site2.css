@@ -518,3 +518,8 @@ svg [fill="#cfe3d6"], svg [fill="#d8cdb4"] { fill:#E9E5DC; }
 .article-toc a, .ref a { color:#14283C; }
 .site-card h2.card-h { color:#14283C; }
 .article-figure figcaption a { color:var(--green, #14283C); }
+
+/* ===== mobile: every header tap target at least 44px ===== */
+@media (max-width: 700px) {
+  .site-masthead a, .site-logo, .wrap > a:first-child { min-height: 44px; display: inline-flex; align-items: center; }
+}
