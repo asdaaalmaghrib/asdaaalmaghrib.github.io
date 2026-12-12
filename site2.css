@@ -473,3 +473,48 @@ bdi, .num, [dir="ltr"] { unicode-bidi: isolate; }
 @media (max-width: 420px) {
   .site-nav a { font-size: 12px; padding: 6px 0; }
 }
+
+/* ===== old chart SVGs: no green, no gold - navy scale, burgundy, ivory ===== */
+svg [stop-color="#14532d"], svg [stop-color="#0e3d24"], svg [stop-color="#0b3320"] { stop-color:#14283C; }
+svg [fill="#14532d"], svg [fill="#0b3320"], svg [fill="#17301f"] { fill:#14283C; }
+svg [fill="#0e3d24"] { fill:#1E3A52; }
+svg [stroke="#14532d"], svg [stroke="#0b3320"] { stroke:#14283C; }
+svg [fill="#d8e6dc"], svg [fill="#7fb69a"], svg [fill="#9db8a5"], svg [fill="#7f9d89"] { fill:#4E6B8A; }
+svg [stroke="#7fb69a"], svg [stroke="#9db8a5"] { stroke:#4E6B8A; }
+svg text[fill="#c8a24a"], svg tspan[fill="#c8a24a"] { fill:#EFE6D2; }
+svg [fill="#c8a24a"] { fill:#A34A55; }
+svg [stroke="#c8a24a"] { stroke:#A34A55; }
+svg [stop-color="#c8a24a"] { stop-color:#A34A55; }
+svg [fill="#cfe3d6"], svg [fill="#d8cdb4"] { fill:#E9E5DC; }
+
+/* ===== palette: no green anywhere in the stylesheet ===== */
+.site-nav a.active { color:#14283C; border-bottom:2px solid #9D2638; }
+.site-nav a:hover { color:#14283C; }
+.section-head h1 { color:#14283C; border-right:4px solid #9D2638; }
+.about-h2 { color:#14283C; }
+.footer-fb a { color:#9D2638; }
+.article-sources a { color:#14283C; }
+.related-card:hover { border-color:#9D2638; }
+.site-topbar { background:#14283C; color:#E9E5DC; }
+.article-title { color:#14283C; }
+.article-h2 { color:#14283C; }
+.sources-title { color:#14283C; }
+.related-card { color:#14283C; }
+.site-masthead { background:linear-gradient(160deg, #14283C 0%, #14283C 100%); border-bottom:3px solid #9D2638; }
+.site-logo span { color:#9D2638; }
+.site-tagline { color:#E9E5DC; }
+.site-nav span.active { color:#14283C; border-bottom:2px solid #9D2638; }
+.site-hero h1 { color:#14283C; }
+.site-card h3 { color:#14283C; }
+.method-title { color:#14283C; }
+.method-items b { color:#14283C; }
+.site-footer { background:#14283C; color:#E9E5DC; }
+.site-masthead { border-bottom:3px solid #9D2638; }
+.site-hero::before { background:#9D2638; }
+.hero-img img, .card-thumb { background:#14283C; }
+.hero-badge { background:#14283C; }
+.footer-h { color:#9D2638; }
+.footer-about p { color:#E9E5DC; }
+.article-toc a, .ref a { color:#14283C; }
+.site-card h2.card-h { color:#14283C; }
+.article-figure figcaption a { color:var(--green, #14283C); }
