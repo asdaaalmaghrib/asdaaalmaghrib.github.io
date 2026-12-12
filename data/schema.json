@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asdaa indicator dataset",
+  "description": "عقد ملف بيانات مؤشر واحد. لا يُعرض أي رقم في الصفحة إلا إذا كان status = verified و value غير فارغ.",
+  "type": "object",
+  "required": ["id", "label", "unit", "precision", "status", "period_label", "source"],
+  "properties": {
+    "id": { "type": "string", "description": "معرف المؤشر، يطابق اسم الملف" },
+    "label": { "type": "string", "description": "الاسم الكامل المعروض" },
+    "short": { "type": "string", "description": "اسم مختصر للاستعمال في الرسوم" },
+    "unit": { "type": "string", "description": "الوحدة كما تُقرأ: في المائة، مليار درهم، نسمة" },
+    "precision": { "type": "integer", "minimum": 0, "maximum": 4, "description": "عدد الأرقام بعد الفاصلة" },
+    "status": { "enum": ["verified", "placeholder"], "description": "verified: رقم رسمي منشور. placeholder: لا رقم محقق بعد" },
+    "placeholder_reason": { "type": "string", "description": "واجب عندما status = placeholder" },
+    "period_label": { "type": "string", "description": "الفترة التي يغطيها الرقم، بصيغة مقروءة" },
+    "value": { "type": ["number", "null"], "description": "القيمة المنشورة. null في حالة placeholder" },
+    "forecast_value": { "type": ["number", "null"], "description": "توقع رسمي، يُعرض موسوما ولا يُقرأ كنتيجة" },
+    "forecast_label": { "type": "string" },
+    "history": {
+      "type": "array",
+      "description": "نقاط موثقة من المصدر نفسه. الرسم لا يُرسم إلا بنقطتين على الأقل",
+      "items": {
+        "type": "object",
+        "required": ["period", "value"],
+        "properties": { "period": { "type": "string" }, "value": { "type": "number" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "doc", "published", "accessed"],
+      "properties": {
+        "name": { "type": "string", "description": "الجهة المصدرة" },
+        "doc": { "type": "string", "description": "اسم الوثيقة كما نشرتها الجهة" },
+        "url": { "type": ["string", "null"], "description": "رابط الوثيقة إن تحقق، وإلا null" },
+        "published": { "type": "string", "description": "تاريخ نشر الوثيقة" },
+        "accessed": { "type": "string", "description": "تاريخ أخذ الرقم" }
+      }
+    },
+    "note": { "type": "string", "description": "جملتان أو ثلاث: ما يعنيه الرقم وما لا يعنيه" }
+  }
+}
