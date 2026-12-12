@@ -1,0 +1,34 @@
+/* ===== المغرب بالأرقام — أنماط القسم فقط ===== */
+.data-page { --navy:#14283C; --navy-2:#1E3A52; --burg:#9D2638; --burg-2:#A34A55; --ivory:#E9E5DC; --ivory-dim:#B2ADA2; }
+.data-hero { background:var(--navy); color:var(--ivory); padding:26px 18px 22px; }
+.data-hero h1 { margin:0 0 8px; font-size:26px; line-height:1.35; }
+.data-hero p { margin:0; color:var(--ivory-dim); font-size:15px; line-height:1.7; max-width:62ch; }
+.data-wrap { max-width:1080px; margin:0 auto; padding:18px 14px 40px; }
+.d-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+.d-card { background:#fff; border:1px solid #e2ddd0; border-top:3px solid var(--burg); border-radius:6px; padding:16px 16px 14px; display:flex; flex-direction:column; }
+.d-card-title { margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--navy); font-weight:700; }
+.d-value { margin:0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.d-big { font-size:34px; font-weight:700; color:var(--navy); line-height:1.1; }
+.d-unit { font-size:14px; color:#5C6672; }
+.d-badge { display:inline-block; background:#F3E7E9; color:var(--burg); border:1px solid #E4C9CE; border-radius:4px; padding:6px 10px; font-size:14px; font-weight:700; }
+.d-period { margin:6px 0 10px; font-size:13px; color:#5C6672; }
+.d-forecast { margin:0 0 10px; font-size:14px; color:var(--navy); background:#F4F1E9; border-radius:4px; padding:8px 10px; }
+.d-forecast-label { color:var(--burg); font-weight:700; }
+.d-chart-box { position:relative; height:220px; margin:6px 0 12px; }
+.d-table-wrap { overflow-x:auto; }
+.d-table { width:100%; border-collapse:collapse; font-size:13px; }
+.d-table caption { text-align:right; font-size:12px; color:#5C6672; padding-bottom:4px; }
+.d-table th, .d-table td { border-bottom:1px solid #e6e2d8; padding:6px 4px; text-align:right; }
+.d-table th { color:#5C6672; font-weight:600; }
+.d-nodata { margin:6px 0 10px; font-size:13px; color:#5C6672; background:#F7F5EF; border-radius:4px; padding:8px 10px; line-height:1.6; }
+.d-note { margin:0 0 10px; font-size:14px; line-height:1.8; color:#2A2A2A; }
+.d-source { margin:auto 0 0; font-size:12px; line-height:1.6; color:#5C6672; border-top:1px solid #eee9dd; padding-top:8px; }
+.d-source-link { color:var(--burg); font-weight:700; }
+.d-error { background:#F3E7E9; border:1px solid #E4C9CE; color:var(--burg); padding:12px; border-radius:4px; }
+.data-notes { margin-top:26px; }
+.data-notes h2 { font-size:17px; color:var(--navy); margin:0 0 10px; }
+.data-notes p, .data-notes li { font-size:14px; line-height:1.85; color:#2A2A2A; }
+.data-stamp { margin-top:18px; font-size:13px; color:#5C6672; }
+@media (min-width:768px) { .data-hero { padding:34px 26px 28px; } .data-hero h1 { font-size:32px; } .d-chart-box { height:280px; } .data-wrap { padding:24px 20px 56px; } }
+@media (max-width:420px) { .d-big { font-size:30px; } .d-card { padding:14px 12px 12px; } .d-chart-box { height:200px; } }
+@media (prefers-reduced-motion:reduce) { .d-card { transition:none; } }
