@@ -32,3 +32,12 @@
 @media (min-width:768px) { .data-hero { padding:34px 26px 28px; } .data-hero h1 { font-size:32px; } .d-chart-box { height:280px; } .data-wrap { padding:24px 20px 56px; } }
 @media (max-width:420px) { .d-big { font-size:30px; } .d-card { padding:14px 12px 12px; } .d-chart-box { height:200px; } }
 @media (prefers-reduced-motion:reduce) { .d-card { transition:none; } }
+
+/* جدول المنهجية */
+.d-method-table { font-size:13px; }
+.d-method-table th, .d-method-table td { vertical-align:top; line-height:1.7; }
+.d-method-table td:nth-child(1) { font-weight:700; color:#14283C; min-width:120px; }
+.nature { display:inline-block; border-radius:4px; padding:3px 8px; font-size:12px; font-weight:700; white-space:nowrap; }
+.nature-official { background:#EAF0F5; color:#14283C; border:1px solid #C9D6E2; }
+.nature-forecast { background:#F3E7E9; color:#9D2638; border:1px solid #E4C9CE; }
+@media (max-width:520px) { .d-method-table { font-size:12px; } .d-method-table th, .d-method-table td { padding:5px 3px; } }
