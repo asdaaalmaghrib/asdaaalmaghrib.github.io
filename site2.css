@@ -301,3 +301,60 @@ body:has(.article-body) .site-frame { background: #fff; border-left-color: #ece7
   .article-byline { font-size: 12.5px; }
   .article-related .related-card { font-size: 15px; }
 }
+
+/* ===== pass 4: الهوية البصرية المشتركة (الترويسة، التنقل، البطاقات، التذييل) ===== */
+body { background: #fff; }
+.site-frame { background: #fff; border: 0; box-shadow: none; }
+.site-topbar { background: #14283C; color: #e8e4d9; font-family: var(--ui); }
+
+.site-header { background: #fff; border-bottom: 1px solid #e2ddd0; }
+.site-masthead {
+  background: #fff; border-bottom: 0; padding: 18px 16px 14px; text-align: center;
+}
+.site-logo { color: #14283C; font-size: 30px; font-weight: 700; letter-spacing: -.4px; }
+.site-logo span { color: #9D2638; }
+.logo-mark { width: 30px; height: 30px; border-radius: 6px; }
+
+.site-nav { background: #fff; border-bottom: 1px solid #e2ddd0; color: #14283C; }
+.site-nav a { color: #14283C; font-size: 13.5px; font-weight: 500; }
+.site-nav a.active { color: #9D2638; border-bottom: 2px solid #9D2638; font-weight: 600; }
+.site-nav a:hover { color: #9D2638; }
+
+.section-head h1 { color: #14283C; border-right: 4px solid #9D2638; font-family: var(--ui); }
+.site-hero { border: 0; border-top: 2px solid #14283C; border-radius: 0; background: #fff; }
+.site-hero::before { display: none; }
+.hero-badge { background: #9D2638; color: #fff; border-radius: 0; }
+.hero-badge.urgent { background: #9D2638; }
+.site-hero h1 { color: #14283C; }
+.site-hero p { color: #3b444e; }
+.hero-meta { color: #5c6672; }
+
+.site-card { border: 0; border-top: 2px solid #14283C; border-radius: 0; background: #fff; padding-bottom: 10px; }
+.site-card:hover { box-shadow: none; }
+.site-card:hover .card-h, .site-card:hover h3 { color: #9D2638; }
+.card-section { color: #9D2638; }
+.site-card h3, .site-card h2.card-h { color: #14283C; }
+.site-card p { color: #4a545f; }
+.card-meta { color: #5c6672; border-top: 1px solid #ece7da; }
+
+.site-method { background: #F6F3EB; border: 0; border-top: 2px solid #14283C; border-radius: 0; }
+.method-title { color: #14283C; }
+.method-items { color: #3b444e; }
+.method-items b { color: #14283C; }
+.about-h2 { color: #14283C; }
+.about-list { color: #3b444e; }
+
+.site-footer { background: #0f1e2d; color: #c6d0da; }
+.site-footer a { color: #c6d0da; }
+.site-footer a:hover { color: #fff; }
+.footer-logo { color: #fff; }
+.footer-h { color: #fff; }
+.footer-about p { color: #9fb0c2; }
+.footer-rights { border-top: 1px solid #23384c; color: #8b9aa9; }
+.footer-fb a { color: #e7c9a2; }
+.footer-fb a:hover { color: #fff; }
+
+@media (max-width: 600px) {
+  .site-logo { font-size: 24px; }
+  .site-masthead { padding: 12px 14px 10px; }
+}
