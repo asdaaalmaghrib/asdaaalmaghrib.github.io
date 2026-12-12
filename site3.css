@@ -239,3 +239,8 @@ svg [stop-color="#c8a24a"] { stop-color:#A34A55; }
 svg [fill="#cfe3d6"], svg [fill="#d8cdb4"] { fill:#E9E5DC; }
 
 /* ===== palette: no green anywhere in the stylesheet ===== */
+
+/* ===== mobile: every header tap target at least 44px ===== */
+@media (max-width: 700px) {
+  .site-masthead a, .site-logo, .wrap > a:first-child { min-height: 44px; display: inline-flex; align-items: center; }
+}
