@@ -180,3 +180,20 @@ h1,h2,h3,h4,p{margin:0}
   .site-footer .rights{flex-direction:column;gap:6px;font-size:11.5px;line-height:1.7}
   .featured h1,.grid h3,.sec-head h2,.opinion h3{overflow-wrap:anywhere}
 }
+
+/* ===== refinement pass: header parity with article pages, nav affordance, bidi ===== */
+bdi, .num, [dir="ltr"]{unicode-bidi:isolate}
+.masthead{padding:10px 0 9px;border-bottom:1px solid #e8e0cd}
+.brand{font-size:25px}
+.nav .wrap{gap:22px;min-height:46px;
+  mask-image:linear-gradient(to left,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
+  overscroll-behavior-x:contain;scroll-behavior:smooth}
+.nav a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.featured h1{line-height:1.4;text-wrap:balance;overflow-wrap:break-word}
+.tagline,.featured p,.grid p,.latest a{unicode-bidi:plaintext}
+@media (max-width:600px){
+  .brand{font-size:22px}
+  .nav a{font-size:14.5px}
+  .nav .wrap{gap:18px}
+}
