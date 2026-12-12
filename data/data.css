@@ -44,6 +44,7 @@
 
 /* جدول المنهجية على الهاتف: صفوف مكدسة بعناوين حقول */
 @media (max-width:700px) {
+  .d-method-table caption { display:block; width:100%; text-align:right; margin:0 0 10px; }
   .d-method-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   .d-method-table, .d-method-table tbody, .d-method-table tr, .d-method-table td { display:block; width:100%; }
   .d-method-table tr { border:1px solid #e2ddd0; border-radius:6px; margin:0 0 12px; padding:6px 10px; background:#fff; }
