@@ -92,13 +92,13 @@
           x: {
             reverse: true,
             grid: { display: false },
-            ticks: { color: '#E9E5DC', font: { family: "'IBM Plex Sans Arabic', sans-serif", size: 12 } }
+            ticks: { color: '#5C6672', font: { family: "'IBM Plex Sans Arabic', sans-serif", size: 12 } }
           },
           y: {
             beginAtZero: true,
-            grid: { color: 'rgba(233,229,220,.18)' },
+            grid: { color: 'rgba(20,40,60,.12)' },
             ticks: {
-              color: '#E9E5DC',
+              color: '#5C6672',
               font: { family: "'IBM Plex Sans Arabic', sans-serif", size: 12 },
               callback: function (v) { return fmt(v, 0); }
             }
