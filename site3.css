@@ -197,3 +197,8 @@ bdi, .num, [dir="ltr"]{unicode-bidi:isolate}
   .nav a{font-size:14.5px}
   .nav .wrap{gap:18px}
 }
+/* mobile nav: wrap instead of clipping */
+@media (max-width:700px){
+  .nav .wrap{flex-wrap:wrap;overflow-x:visible;white-space:normal;mask-image:none;-webkit-mask-image:none;gap:0 16px;padding:0 12px;justify-content:flex-start}
+  .nav a{flex:0 0 auto}
+}
