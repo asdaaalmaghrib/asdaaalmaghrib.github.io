@@ -210,3 +210,17 @@ bdi, .num, [dir="ltr"]{unicode-bidi:isolate}
   .nav .wrap{gap:0 8px;padding:0 8px}
   .nav a{font-size:12.5px}
 }
+
+/* ===== mobile nav: balanced grid, no orphan row (412/390/360) ===== */
+@media (max-width: 700px) {
+  .site-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex-wrap: nowrap; overflow-x: visible; white-space: normal; mask-image: none; -webkit-mask-image: none;
+    gap: 0 2px; padding: 2px 6px; justify-content: stretch; align-items: stretch; }
+  .site-nav a { display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 44px; padding: 6px 1px; font-size: 12.5px; line-height: 1.35; flex: 0 0 auto;
+    overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+  .site-nav a.active { border-bottom-width: 2px; }
+}
+@media (max-width: 420px) {
+  .site-nav a { font-size: 12px; padding: 6px 0; }
+}
