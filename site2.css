@@ -446,3 +446,11 @@ bdi, .num, [dir="ltr"] { unicode-bidi: isolate; }
     gap: 0 16px; padding: 0 12px; justify-content: flex-start; }
   .site-nav a { flex: 0 0 auto; }
 }
+/* refinement pass 2: tighter mobile nav (2 rows at 360) and legible charts on phones */
+@media (max-width: 700px) {
+  .site-nav { gap: 0 10px; padding: 0 10px; }
+  .site-nav a { font-size: 13.5px; padding: 6px 1px; }
+  .article-figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .article-figure svg { min-width: 660px; }
+  .article-figure figcaption { min-width: 0; }
+}
