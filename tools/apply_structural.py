@@ -70,10 +70,16 @@ def main():
         if t != old:
             p.write_text(t, encoding='utf-8')
             changed += 1
-    roots = [p for p in ROOT.glob('*.html') if p.name != 'index.html'] + list((ROOT / 'sections').glob('*.html'))
+    roots = [p for p in ROOT.glob('*.html') if p.name != 'index.html']
     for p in roots:
         t = old = p.read_text(encoding='utf-8')
         t = add_footer(t, False)
+        if t != old:
+            p.write_text(t, encoding='utf-8')
+            changed += 1
+    for p in (ROOT / 'sections').glob('*.html'):
+        t = old = p.read_text(encoding='utf-8')
+        t = add_footer(t, True)
         if t != old:
             p.write_text(t, encoding='utf-8')
             changed += 1
