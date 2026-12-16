@@ -1,0 +1,26 @@
+name: apply-structural
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply structural pass
+        run: python3 tools/apply_structural.py
+      - name: Commit
+        run: |
+          git config user.name "asdaaalmaghrib-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "شارة نوع المادة وروابط الأرشيف والبحث في التذييل"
+            git push
+          fi
