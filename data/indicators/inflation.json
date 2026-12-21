@@ -5,8 +5,8 @@
   "unit": "في المائة",
   "precision": 1,
   "status": "verified",
-  "period_label": "أكتوبر 2026 مقابل أكتوبر 2025",
-  "value": 1.9,
+  "period_label": "نونبر 2026 مقابل نونبر 2025",
+  "value": 2.9,
   "history": [
     {
       "period": "2026-01",
@@ -47,6 +47,10 @@
     {
       "period": "2026-10",
       "value": 1.9
+    },
+    {
+      "period": "2026-11",
+      "value": 2.9
     }
   ],
   "source": {
