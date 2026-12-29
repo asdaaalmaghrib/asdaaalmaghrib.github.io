@@ -1,0 +1,30 @@
+name: design-rules
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply design rules pass
+        run: python3 tools/apply_design_rules.py
+
+      - name: Commit
+        run: |
+          git config user.name "asdaaalmaghrib-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "قواعد التصميم: خطان، عمود قراءة، تباين، تركيز، تنقل بلا كسر، والتمهيد تحت العنوان"
+          git push origin HEAD:refs/heads/${GITHUB_REF_NAME}
