@@ -43,11 +43,11 @@ def parse(path):
     cs = re.search(r'<div class="card-section">(.*?)</div>', t, re.S)
     kick = re.search(r'<p class="article-kicker">(.*?)</p>', t, re.S)
     if cs:
-        parts = [x.strip() for x in strip_tags(cs.group(1)).split('·')]
+        parts = [x.strip() for x in re.split(r'[·،]', strip_tags(cs.group(1)))]
         sec = parts[0]
         badge = parts[1] if len(parts) > 1 else ''
     elif kick:
-        parts = [x.strip() for x in strip_tags(kick.group(1)).split('·')]
+        parts = [x.strip() for x in re.split(r'[·،]', strip_tags(kick.group(1)))]
         sec = parts[0]
         badge = parts[-1] if len(parts) > 1 else ''
     if not sec:
@@ -115,7 +115,7 @@ def build_sitemap(arts):
 
 def build_archive(arts, year, month):
     sel = [a for a in arts if a['date'].startswith('%d-%02d' % (year, month))]
-    rows = ''.join('<li><a href="../articles/%s.html">%s</a><span class="d">%s · %s</span></li>'
+    rows = ''.join('<li><a href="../articles/%s.html">%s</a><span class="d">%s، %s</span></li>'
                    % (a['slug'], a['title'], fmt_date(a['date']), a['section']) for a in sel)
     return '''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -127,15 +127,15 @@ def build_archive(arts, year, month):
 <meta name="theme-color" content="#14283C">
 <link rel="canonical" href="%(base)s/archive/%(y)d-%(m)02d.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="../site3.css">
+<link rel="stylesheet" href="../site2.css">
 </head>
 <body>
 <header class="site-header"><div class="site-masthead"><a class="site-logo" href="../index.html"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span class="logo-text">أصداء <span>المغرب</span></span></a></div>
 <nav class="site-nav" aria-label="التنقل الرئيسي"><a href="../index.html">الرئيسية</a><a href="../sections/siyasat.html">السياسات العمومية</a><a href="../sections/iqtisad.html">الاقتصاد ومعيشة المواطن</a><a href="../sections/muassasat.html">المؤسسات والقرار</a><a href="../sections/jihat.html">الجهات</a><a href="../sections/muhit.html">المغرب ومحيطه</a><a href="../about.html">من نحن والمنهجية</a></nav></header>
 <main class="site-frame">
 <article class="article-body">
-<p class="article-kicker"><a href="../index.html">الأرشيف</a> · %(label)s</p>
 <h1 class="article-title">أرشيف %(label)s: %(n)d مقالاً</h1>
+<p class="article-kicker"><a href="../index.html">الأرشيف</a>، %(label)s</p>
 <p class="article-lead">كل ما نشرناه في %(label)s، مرتّباً من الأحدث إلى الأقدم.</p>
 <ul class="archive-list">
 %(rows)s
@@ -166,21 +166,22 @@ def build_search(arts):
 <meta name="theme-color" content="#14283C">
 <link rel="canonical" href="%(base)s/search.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="site3.css">
+<link rel="stylesheet" href="site2.css">
 </head>
 <body>
 <header class="site-header"><div class="site-masthead"><a class="site-logo" href="index.html"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span class="logo-text">أصداء <span>المغرب</span></span></a></div>
 <nav class="site-nav" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="sections/siyasat.html">السياسات العمومية</a><a href="sections/iqtisad.html">الاقتصاد ومعيشة المواطن</a><a href="sections/muassasat.html">المؤسسات والقرار</a><a href="sections/jihat.html">الجهات</a><a href="sections/muhit.html">المغرب ومحيطه</a><a href="about.html">من نحن والمنهجية</a></nav></header>
 <main class="site-frame">
 <article class="article-body">
-<p class="article-kicker">البحث</p>
 <h1 class="article-title">ابحث في أرشيف أصداء المغرب</h1>
+<p class="article-kicker">البحث</p>
 <p class="article-lead">اكتب كلمة أو أكثر: نبحث في عناوين المقالات ومقدّماتها وأقسامها. البحث يعمل داخل صفحتك بلا خدمة خارجية.</p>
 <form role="search" onsubmit="return false" style="margin:18px 0">
 <label for="q" style="display:block;margin-bottom:6px">كلمات البحث</label>
-<input id="q" type="search" autocomplete="off" style="width:100%%;padding:12px;border:1px solid #cfd8e3;border-radius:8px;font-size:1.05rem">
+<input id="q" type="search" autocomplete="off" style="width:100%%;padding:12px;border:1px solid #6b7684;border-radius:8px;font-size:1.05rem">
 </form>
 <p id="count" style="color:#5b6b7c;margin:0 0 14px">%(n)d مقالاً في الفهرس.</p>
+<noscript><p style="margin:0 0 14px">البحث يعمل بالجافاسكربت في متصفحك. إن كان معطّلا فتصفّح الأرشيف من صفحاته الشهرية.</p></noscript>
 <ul class="archive-list" id="results"></ul>
 </article>
 </main>
@@ -193,7 +194,7 @@ var ARTICLES = %(data)s;
 var q = document.getElementById('q'), out = document.getElementById('results'), cnt = document.getElementById('count');
 function render(list) {
   out.innerHTML = list.slice(0, 40).map(function(a) {
-    return '<li><a href="' + a.u + '">' + a.t + '</a><span class="d">' + a.d + ' · ' + a.s + ' · ' + a.k + '</span></li>';
+    return '<li><a href="' + a.u + '">' + a.t + '</a><span class="d">' + a.d + '، ' + a.s + '، ' + a.k + '</span></li>';
   }).join('');
   cnt.textContent = list.length ? (list.length + ' نتيجة') : 'لا نتيجة. جرّب كلمة أخرى.';
 }

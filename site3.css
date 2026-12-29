@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap');
 /* أصداء المغرب — أنماط الصفحة الرئيسية (النسخة الجديدة)
    الألوان: #14283C كحلي، #9D2638 عنابي، #E9E5DC كريمي، أبيض. الخط: IBM Plex Sans Arabic. */
 
@@ -87,7 +88,7 @@ h1,h2,h3,h4,p{margin:0}
 .analysis .big h3{font-size:26px;line-height:1.4;margin:10px 0;color:var(--navy);font-weight:700}
 .analysis .big h3 a:hover{color:var(--burgundy)}
 .analysis .big p{font-size:15px;color:#4a545f;margin-bottom:10px}
-.analysis .small{border-right:3px solid var(--burgundy);padding-right:16px;display:flex;flex-direction:column;gap:18px}
+.analysis .small{border-inline-end:3px solid var(--burgundy);padding-inline-end:16px;display:flex;flex-direction:column;gap:18px}
 .analysis .small h4{font-size:16px;color:var(--navy);font-weight:600;line-height:1.5;margin-bottom:4px}
 .analysis .small h4 a:hover{color:var(--burgundy)}
 
@@ -244,3 +245,177 @@ svg [fill="#cfe3d6"], svg [fill="#d8cdb4"] { fill:#E9E5DC; }
 @media (max-width: 700px) {
   .site-masthead a, .site-logo, .wrap > a:first-child { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* ===== قواعد التصميم (29 دجنبر 2026) ===== */
+/* المرجع: قواعد الويب العربي RTL الست عشرة. لا تغيير في الهوية المعتمدة. */
+:root{
+  --font-head:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ink-body:#22282e; --ink-soft:#4a545f; --ink-muted:#5c6672;
+  --focus:#9D2638;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+}
+
+/* (2) عائلتان فقط: Alexandria للعناوين، IBM Plex Sans Arabic للنص، بلا serif */
+body,.site-frame,.article-body,.article-para,.article-lead,.article-byline,
+.article-sources,.sources-list,.article-summary ul,.article-toc ol,.site-card p,
+.site-hero p,.card-meta,.card-section,.hero-meta,.about-list,.method-items,
+.article-figure figcaption,.related-card,.article-correction,.archive-list,
+.d-note,.d-table,.data-notes p,.data-notes li,.d-source,.d-period,.d-unit,
+.article-kicker,.article-type{
+  font-family:var(--font-body);
+}
+h1,h2,h3,h4,.brand,.site-logo,.article-title,.article-h2,.section-head h1,
+.sec-head h2,.site-card h3,.site-card h2.card-h,.site-hero h1,.opinion h3,
+.sources-title,.method-title,.about-h2,.footer-logo,.footer-h,.d-card-title,
+.data-hero h1,.data-notes h2,.d-big{
+  font-family:var(--font-head);
+}
+
+/* (3) الجسم 16-18px، ارتفاع السطر 1.7-1.9، ولا نص وظيفي تحت 12px */
+body{font-size:17px;line-height:1.8;color:var(--ink-body)}
+.article-para{font-size:17px;line-height:1.9;color:var(--ink-body)}
+.article-lead{font-size:17.5px;line-height:1.85;color:#26303a}
+.site-hero p,.site-card p,.card p{font-size:15px;line-height:1.8}
+.article-byline,.article-kicker,.card-section,.card-meta,.hero-meta,.meta,
+.arch-sec .d,.footer-rights,.site-footer,.topbar,.d-source,.d-period,
+.d-table caption,.d-unit{font-size:12.5px}
+.ref{font-size:12px}
+.latest a{font-size:14px}
+.latest .lbl,.topbar,.card-section,.article-byline{letter-spacing:0}
+
+/* (4) عمود قراءة بين 65 و75 محرفا: 580px عند 17px تعطي نحو 72 محرفا */
+.article-body{max-width:580px}
+.article-body .article-para,.article-body .article-lead{max-width:none}
+
+/* (5) تباين: نص الجسم 4.5:1، والعناوين والحدود 3:1، والرمادي من صبغة اللوحة */
+.site-masthead{background:#fff;border-bottom:1px solid #e2ddd0}
+.site-logo{color:#14283C}
+.site-logo span{color:#9D2638}
+.side .num{color:#9D2638;-webkit-text-stroke:0}
+.opinion .lbl,.footer-fb a,.footer-h{color:#E9E5DC}
+.card-section{color:#9D2638}
+.card-meta,.hero-meta,.article-byline,.meta,.arch-sec .d,.footer-rights{color:var(--ink-muted)}
+.article-figure figcaption{color:var(--ink-soft)}
+.article-sources,.sources-list{color:#33404d}
+.d-card{border-color:#cfc9b9}
+
+/* (6) لا تدرج ولا توهج؛ الشدة من الوزن والحجم */
+.site-card,.site-card:hover{box-shadow:none;background:#fff}
+.site-hero::before{display:none}
+.site-masthead{background-image:none}
+
+/* (7) h1 واحد يحمل معنى الخبر، والنص التمهيدي الصغير تحته لا فوقه */
+.article-kicker{margin:12px 0 6px}
+.article-type{margin:0 0 12px}
+.article-type-badge{
+  display:inline-block;background:#14283C;color:#fff;font-size:12px;font-weight:600;
+  padding:3px 10px;border-radius:6px;white-space:nowrap;
+}
+
+/* (8) سلّم مسافات 4/8/12/16/24/32، والمسافة فوق العنوان ضعف ما تحته */
+.article-h2{margin:32px 0 12px;font-weight:600}
+.article-h3,.article-body h3{margin:24px 0 8px}
+.article-para{margin:0 0 16px}
+.article-figure{margin:0 0 24px}
+.sec-head{margin:48px 0 16px}
+.site-grid{gap:16px}
+.article-summary,.article-toc{margin:0 0 24px}
+
+/* (9) حواف البطاقات 8-12px والأزرار 6-10px، بلا حبوب، والظل 0 2px 8px */
+.article-figure,.article-summary,.article-toc,.article-sources,.article-correction,
+.related-card,.site-card,.d-card{border-radius:10px}
+.hero-badge,.article-type-badge,.d-badge{border-radius:6px}
+.related-card,.site-card{box-shadow:none}
+
+/* (10) تركيز ظاهر 2px بتباين 3:1، وحدود الحقول ثابتة السماكة */
+a:focus,button:focus,input:focus,select:focus,textarea:focus{
+  outline:2px solid var(--focus);outline-offset:2px
+}
+input,select,textarea{border:1px solid #6b7684;border-radius:8px}
+input:focus,select:focus,textarea:focus{border-width:1px}
+@supports selector(:focus-visible){
+  a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,
+  select:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--focus);outline-offset:2px
+  }
+}
+
+/* (11) انتقالات 100-200ms على اللون والشفافية والتحويل فقط */
+a,.site-card,.related-card,.d-card,.site-nav a,.nav a{
+  transition:color 150ms ease,border-color 150ms ease,background-color 150ms ease,opacity 150ms ease
+}
+
+/* (12) احترام تقليل الحركة، ولا محتوى يظهر بالجافاسكربت وحده */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important
+  }
+}
+
+/* (14) عزل اتجاه الأرقام داخل النص العربي */
+bdi,[dir="ltr"],.num,.d-big{unicode-bidi:isolate}
+.article-title,.article-byline,.article-para,.article-lead,.card-meta,.article-sources,
+.sources-list li,.d-table td,.d-table th,.article-figure figcaption{
+  unicode-bidi:plaintext
+}
+.d-table td,.d-table th{font-variant-numeric:lining-nums tabular-nums}
+
+/* قوائم الأرشيف والبحث: كانت بلا أنماط فتتراكب العناوين والتواريخ */
+.archive-list{list-style:none;margin:0;padding:0}
+.archive-list li{padding:12px 0;border-bottom:1px solid #ece7da}
+.archive-list li:last-child{border-bottom:0}
+.archive-list li a{display:block;font-size:16px;line-height:1.7;font-weight:600;color:#14283C}
+.archive-list li a:hover{color:#9D2638}
+.archive-list .d{display:block;font-size:12.5px;line-height:1.7;color:var(--ink-muted);margin-top:4px}
+
+/* (15) لا كسر لنص الأزرار وروابط التنقل */
+.nav a,.site-nav a,.latest a,.latest .lbl,.hero-badge,.article-type-badge,
+.sec-head a,.site-footer a,.article-kicker a{white-space:nowrap}
+
+/* (16) حالات مصممة: مرور وتركيز، وبلا بطاقة داخل بطاقة */
+.site-card:hover h3,.site-card:hover h2.card-h,.site-card:focus-visible h3{color:#9D2638}
+.site-card:focus-visible,.related-card:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.site-card .site-card{display:none}
+
+/* (1) خصائص منطقية في الترويسة والتنقل والشارات */
+.site-header,.site-masthead,.site-nav,.site-topbar,.nav,.topbar{
+  text-align:center
+}
+.site-nav,.nav .wrap{justify-content:center}
+
+@media (max-width:700px){
+  /* (15) تنقل الهاتف في صف واحد يتمرر أفقيا، بلا كسر كلمة */
+  .site-nav,.nav .wrap{
+    display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+    justify-content:flex-start;gap:0 18px;padding:0 14px;min-height:46px;
+    scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain
+  }
+  .site-nav::-webkit-scrollbar,.nav .wrap::-webkit-scrollbar{display:none;height:0}
+  .site-nav a,.nav a{
+    flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;
+    padding:0 2px;font-size:14px;white-space:nowrap
+  }
+  .site-nav,.nav .wrap{
+    mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+    -webkit-mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)
+  }
+  .latest .wrap{
+    mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+    -webkit-mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)
+  }
+  .site-masthead{padding:10px 14px 8px}
+  .article-body{padding:16px 14px 24px}
+  .article-kicker{margin:10px 0 6px}
+  .article-title{font-size:24px;line-height:1.45}
+  .article-lead{font-size:16.5px;line-height:1.85}
+  .article-para{font-size:17px;line-height:1.9}
+  .article-h2{font-size:20px;margin:24px 0 8px}
+}
+@media (max-width:420px){
+  .article-title{font-size:22px}
+  .site-nav a,.nav a{font-size:13.5px}
+}
+/* ===== نهاية قواعد التصميم ===== */
