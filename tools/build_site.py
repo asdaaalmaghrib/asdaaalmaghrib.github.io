@@ -128,6 +128,7 @@ def build_archive(arts, year, month):
 <link rel="canonical" href="%(base)s/archive/%(y)d-%(m)02d.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="../site2.css">
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 <header class="site-header"><div class="site-masthead"><a class="site-logo" href="../index.html"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span class="logo-text">أصداء <span>المغرب</span></span></a></div>
@@ -146,6 +147,7 @@ def build_archive(arts, year, month):
 <div class="footer-about"><div class="footer-logo">أصداء المغرب</div><p>نفهم قبل أن نحكم، ونناقش بالحجة بعيدا عن الإشاعة والتجريح.</p></div>
 <div><div class="footer-h">الموقع</div><a href="../about.html">من نحن</a><a href="../methodology.html">المنهجية</a><a href="../corrections.html">التصحيحات</a><a href="../legal.html">بيانات الموقع</a><a href="../archive/2026-11.html">أرشيف نونبر 2026</a><a href="../archive/2026-12.html">أرشيف دجنبر 2026</a><a href="../search.html">البحث</a></div>
 </div><div class="footer-rights">© <bdi dir="ltr">2026</bdi> أصداء المغرب. جميع الحقوق محفوظة.</div></footer>
+<script src="/motion.js" defer></script>
 </body>
 </html>
 ''' % dict(label='%s %d' % (MONTHS_AR[month], year), n=len(sel), rows=rows, base=BASE, y=year, m=month)
@@ -167,6 +169,7 @@ def build_search(arts):
 <link rel="canonical" href="%(base)s/search.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="site2.css">
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 <header class="site-header"><div class="site-masthead"><a class="site-logo" href="index.html"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span class="logo-text">أصداء <span>المغرب</span></span></a></div>
@@ -209,6 +212,7 @@ function search() {
 }
 q.addEventListener('input', search);
 </script>
+<script src="/motion.js" defer></script>
 </body>
 </html>
 ''' % dict(base=BASE, n=len(idx), data=data)
