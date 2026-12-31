@@ -1,0 +1,79 @@
+/* ==========================================================================
+   motion.css — أصداء المغرب
+   طبقة حركة هادئة لموقع قراءة: ارتفاع خفيف للبطاقات، ظهور متدرج، وظل للترويسة
+   أثناء التمرير. لا تغيّر لونًا ولا خطًا ولا مقاسًا. بلا اعتماديات.
+   ========================================================================== */
+
+:root {
+    --m-ease-out: cubic-bezier(.22, .61, .36, 1);
+    --m-ease-emph: cubic-bezier(.2, .9, .25, 1);
+    --m-fast: 180ms;
+    --m-mid: 280ms;
+    --m-slow: 480ms;
+    --m-rise: 8px;
+}
+
+/* 1) الترويسة: ظل رقيق حين تبدأ الصفحة في التمرير (هي لاصقة أصلا) */
+.site-header {
+    transition: box-shadow var(--m-mid) var(--m-ease-out);
+}
+
+.site-header.m-stuck {
+    box-shadow: 0 6px 18px -14px rgba(20, 40, 60, .55);
+}
+
+/* 2) ظهور متدرج: البطاقات ومقدمة المقال */
+[data-reveal].m-out {
+    opacity: 0;
+    transform: translate3d(0, var(--m-rise), 0);
+}
+
+[data-reveal].m-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--m-slow) var(--m-ease-out),
+                transform var(--m-slow) var(--m-ease-emph);
+}
+
+/* 3) البطاقات: ارتفاع 2 بكسل وظل خفيف عند المرور (فأرة فقط) */
+@media (hover: hover) and (pointer: fine) {
+    .card,
+    .site-card,
+    .related-card,
+    .d-card {
+        transition: transform var(--m-mid) var(--m-ease-out),
+                    box-shadow var(--m-mid) var(--m-ease-out);
+    }
+
+    .card:hover,
+    .site-card:hover,
+    .related-card:hover,
+    .d-card:hover {
+        transform: translate3d(0, -2px, 0);
+        box-shadow: 0 10px 24px -18px rgba(20, 40, 60, .45);
+    }
+}
+
+/* 4) احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal].m-out {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    [data-reveal].m-in,
+    .card,
+    .site-card,
+    .related-card,
+    .d-card,
+    .site-header {
+        transition: none !important;
+    }
+
+    .card:hover,
+    .site-card:hover,
+    .related-card:hover,
+    .d-card:hover {
+        transform: none;
+    }
+}
