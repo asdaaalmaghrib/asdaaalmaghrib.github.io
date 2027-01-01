@@ -3,6 +3,23 @@
   'use strict';
 
   var doc = document;
+
+  /* 0) سنة حقوق النشر: سنة اليوم، فلا تحتاج كل صفحة تحديثا كل يناير.
+     نأخذ آخر سنة في التذييل، لأن حقوق النشر آخر سطر فيه، بينما روابط
+     الأرشيف في نفس التذييل تحمل سنوات يجب ألا تُمس. */
+  (function () {
+    var y = String(new Date().getFullYear());
+    var holders = doc.querySelectorAll('.footer-rights, .site-footer');
+    for (var i = 0; i < holders.length; i++) {
+      var walker = doc.createTreeWalker(holders[i], 4, null, false);
+      var node, last = null;
+      while ((node = walker.nextNode())) {
+        if (/20\d\d/.test(node.nodeValue)) { last = node; }
+      }
+      if (last) { last.nodeValue = last.nodeValue.replace(/20\d\d/, y); }
+    }
+  })();
+
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var conn = navigator.connection || navigator.mozConnection || {};
